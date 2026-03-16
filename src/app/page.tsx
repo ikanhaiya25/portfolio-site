@@ -4,16 +4,16 @@ import { useState, useEffect, useRef } from 'react';
 import { Mail, Github, Linkedin } from 'lucide-react';
 import ThemeToggle from "@/components/ThemeToggle";
 import UnicornBackground from "@/components/UnicornBackground";
-import { url } from 'inspector';
 
-type Section = 'home' | 'projects' | 'info' | 'contact';
+type Section = 'home' | 'projects' | 'experience' | 'info' | 'contact';
 
 const sections: { id: Section; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'info', label: 'About' },
   { id: 'contact', label: 'Contact' },
-];
+];;
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<Section>('home');
@@ -122,13 +122,15 @@ export default function Home() {
           <div
             className={`section-content ${activeSection === 'home' && !isTransitioning ? 'section-active' : 'section-hidden'}`}
           >
-            <div className="absolute bottom-6 right-6 max-w-[140px] sm:max-w-[320px] text-right">
-              <p className="text-[16px] sm:text-[18px] leading-[1.7] tracking-tight opacity-70 font-light" style={{ color: 'var(--foreground)' }}>
-               I turn raw data into clarity.<br />
-               Finding patterns that others often overlook.<br />
-               Insights that brings focus to what matters.<br />
-               Clear thinking, backed by data.<br />
-              </p>
+            <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
+              <div className="max-w-[140px] sm:max-w-[320px] text-right">
+                <p className="text-[16px] sm:text-[18px] leading-[1.7] tracking-tight opacity-70 font-light" style={{ color: 'var(--foreground)' }}>
+                I turn raw data into clarity.<br />
+                Finding patterns that others often overlook.<br />
+                Insights that brings focus to what matters.<br />
+                 Clear thinking, backed by data.<br />
+               </p>
+              </div>
             </div>
           </div>
 
@@ -136,11 +138,11 @@ export default function Home() {
           <div
             className={`section-content ${activeSection === 'projects' && !isTransitioning ? 'section-active' : 'section-hidden'}`}
           >
-            <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-16 lg:right-20 flex items-center justify-end">
+            <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
               <div className="text-right space-y-8 sm:space-y-10">
                 {[
-                  { title: "Taxi Fare Analysis and Fare Behavior",tech: "Python/Pandas/Numpy/SK-scikit-learn/Scipy/XGBoost", date: "2026", url:"https://github.com/ikanhaiya25/Taxi-Fare-Analysis-and-Fare-Behavior.git"},
-                  { title: "User Funnel & Conversion Analytics", date: "2025", tech: "SQL/Python/Power BI" },
+                  { title: "Taxi Fare Analysis and Fare Behavior",tech: "Python/Pandas/Numpy/Scikit-learn/Scipy/XGBoost", date: "2026", url:"https://github.com/ikanhaiya25/Taxi-Fare-Analysis-and-Fare-Behavior.git"},
+                  { title: "User Funnel & Conversion Analytics", date: "2025", tech: "Pyhton/SQL/Power BI" },
                   { title: "WorkFlow Analytics Dashboard", date: "2026", tech: "Tableau" }
                 ].map((project, i) => (
                   <a
@@ -162,18 +164,61 @@ export default function Home() {
             </div>
           </div>
 
+          {/* EXPERIENCE */}
+          <div
+            className={`section-content ${activeSection === 'experience' && !isTransitioning ? 'section-active' : 'section-hidden'}`}
+          >
+            <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
+              <div className="text-right space-y-8 sm:space-y-10">
+                
+                <div>
+                  <h3
+                    className="text-[1.5rem] sm:text-[2.5rem] lg:text-[2rem] leading-[1.5] font-light tracking-tight mb-1"
+                    style={{ color: 'var(--foreground)' }}
+                  >
+                    Jr Data Analyst
+                  </h3>
+                  <p
+                    className="text-[11px] sm:text-xs tracking-tight opacity-50"
+                    style={{ color: 'var(--foreground)' }}
+                  >
+                    Ai Variant | 2025-Present
+                  </p>
+                </div>
+
+                <div>
+                  <h3
+                    className="text-[1.5rem] sm:text-[2.5rem] lg:text-[2rem] leading-[1.5] font-light tracking-tight mb-1"
+                    style={{ color: 'var(--foreground)' }}
+                  >
+                    Freelance Data Analytics
+                  </h3>
+                  <p
+                    className="text-[11px] sm:text-xs tracking-tight opacity-50"
+                    style={{ color: 'var(--foreground)' }}
+                  >
+                     2024-2025
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
           {/* ABOUT */}
           <div
             className={`section-content ${activeSection === 'info' && !isTransitioning ? 'section-active' : 'section-hidden'}`}
           >
-            <div className="absolute bottom-6 right-6 text-right max-w-[140px] sm:max-w-[330px]">
-              <p className="text-[15px] sm:text-[16px] leading-[1.7] tracking-tight opacity-80 mb-8 font-light" style={{ color: 'var(--foreground)' }}>
-               Strong data work speaks through clarity, not noise.<br />
-                It just makes decisions clearer and easier.
-              </p>
-              <p className="text-[13px] sm:text-[14px] leading-[1.7] tracking-tight opacity-60 font-light" style={{ color: 'var(--foreground)' }}>
-                I like working with data and figuring out what’s actually going on behind the numbers. I focus on building simple, reliable solutions to turn raw data into something useful. For me, it’s about making sense of data and using it to solve real problems.
-              </p>
+            <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
+              <div className="text-right max-w-[140px] sm:max-w-[330px]">
+                <p className="text-[15px] sm:text-[16px] leading-[1.7] tracking-tight opacity-80 mb-8 font-light" style={{ color:'var(--foreground)' }}>
+                  Strong data work speaks through clarity, not noise.<br />
+                  It just makes decisions clearer and easier.
+                </p>
+                <p className="text-[13px] sm:text-[14px] leading-[1.7] tracking-tight opacity-60 font-light" style={{ color: 'var (--foreground)' }}>
+                  I like working with data and figuring out what’s actually going on behind the numbers. I focus on building  simple, reliable solutions to turn raw data into something useful. For me, it’s about making sense of data and   using it to solve real problems.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -181,63 +226,63 @@ export default function Home() {
           <div
             className={`section-content ${activeSection === 'contact' && !isTransitioning ? 'section-active' : 'section-hidden'}`}
           >
-            <div className="absolute bottom-6 right-6 text-right max-w-[320px]">
-              <h2 className="font-light tracking-tight mb-3" style={{ color: 'var(--foreground)', fontSize: '40px' }}>
-                Let&apos;s Connect
-              </h2>
-              <p className="tracking-tight opacity-70 mb-6" style={{ color: 'var(--foreground)', fontSize: '14px', lineHeight: '1.6' }}>
-                Available for freelance & collaborations.<br />
-                Let&apos;s create something exceptional.
-              </p>
+            <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
+              <div className="text-right max-w-[320px]">
+                <h2 className="font-light tracking-tight mb-3" style={{ color: 'var(--foreground)', fontSize: '40px' }}>
+                  Let&apos;s Connect
+                </h2>
+                <p className="tracking-tight opacity-70 mb-6" style={{ color: 'var(--foreground)', fontSize: '14px', lineHeight: '1.6' }}>
+                 Available for freelance & collaborations.<br />
+                  Let&apos;s create something exceptional.
+                 </p>
 
-              <div className="space-y-3">
-                <a
-                  href="mailto:kanhaiyaschaudhari@gmail.com"
-                  className="flex items-center justify-end gap-3 py-2.5 hover:opacity-70 transition-opacity group min-h-[44px]"
-                >
-                  <span className="tracking-tight" style={{ color: 'var(--foreground)', fontSize: '14px' }}>
-                   kanhaiyaschaudhari@gmail.com 
-                  </span>
-                  <Mail size={18} style={{ color: 'var(--foreground)' }} className="opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
-                </a>
+                <div className="space-y-3">
+                  <a
+                    href="mailto:kanhaiyaschaudhari@gmail.com"
+                    className="flex items-center justify-end gap-3 py-2.5 hover:opacity-70 transition-opacity group min-h-[44px]"
+                  >
+                    <span className="tracking-tight" style={{ color: 'var(--foreground)', fontSize: '14px' }}>
+                      kanhaiyaschaudhari@gmail.com
+                    </span>
+                    <Mail size={18} style={{ color: 'var(--foreground)' }} className="opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
+                  </a>
 
-                 <a
-                  href="https://www.linkedin.com/in/ikanhaiya/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-end gap-3 py-2.5 hover:opacity-70 transition-opacity group min-h-[44px]"
-                >
-                  <span className="tracking-tight" style={{ color: 'var(--foreground)', fontSize: '14px' }}>
-                    @ikanhaiya
-                  </span>
-                  <Linkedin size={18} style={{ color: 'var(--foreground)' }} className="opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
-                </a>
+                  <a
+                    href="https://www.linkedin.com/in/ikanhaiya/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-end gap-3 py-2.5 hover:opacity-70 transition-opacity group min-h-[44px]"
+                  >
+                    <span className="tracking-tight" style={{ color: 'var(--foreground)', fontSize: '14px' }}>
+                      @ikanhaiya
+                    </span>
+                    <Linkedin size={18} style={{ color: 'var(--foreground)' }} className="opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
+                  </a>
 
-                {/* <a
-                  href="https://twitter.com/0xaaronjager"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-end gap-3 py-2.5 hover:opacity-70 transition-opacity group min-h-[44px]"
-                >
-                  <span className="tracking-tight" style={{ color: 'var(--foreground)', fontSize: '14px' }}>
-                    @0xaaronjager
-                  </span>
-                  <Twitter size={18} style={{ color: 'var(--foreground)' }} className="opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
-                </a> */}
+                  {/* <a
+                    href="https://twitter.com/0xaaronjager"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-end gap-3 py-2.5 hover:opacity-70 transition-opacity group min-h-[44px]"
+                  >
+                    <span className="tracking-tight" style={{ color: 'var(--foreground)', fontSize: '14px' }}>
+                      @0xaaronjager
+                    </span>
+                    <Twitter size={18} style={{ color: 'var(--foreground)' }} className="opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
+                  </a> */}
 
-                <a
-                  href="https://github.com/ikanhaiya25"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-end gap-3 py-2.5 hover:opacity-70 transition-opacity group min-h-[44px]"
-                >
-                  <span className="tracking-tight" style={{ color: 'var(--foreground)', fontSize: '14px' }}>
-                    ikanhaiya25
-                  </span>
-                  <Github size={18} style={{ color: 'var(--foreground)' }} className="opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
-                </a>
-
-               
+                  <a
+                    href="https://github.com/ikanhaiya25"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-end gap-3 py-2.5 hover:opacity-70 transition-opacity group min-h-[44px]"
+                  >
+                    <span className="tracking-tight" style={{ color: 'var(--foreground)', fontSize: '14px' }}>
+                      ikanhaiya25
+                    </span>
+                    <Github size={18} style={{ color: 'var(--foreground)' }} className="opacity-60 group-hover:opacity-100 transition-opacity shrink-0" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
