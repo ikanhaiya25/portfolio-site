@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Mail, Github, Linkedin } from 'lucide-react';
 import ThemeToggle from "@/components/ThemeToggle";
 import UnicornBackground from "@/components/UnicornBackground";
+import { url } from 'inspector';
 
 type Section = 'home' | 'projects' | 'info' | 'contact';
 
@@ -138,13 +139,13 @@ export default function Home() {
             <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-16 lg:right-20 flex items-center justify-end">
               <div className="text-right space-y-8 sm:space-y-10">
                 {[
-                  { title: "Maximizing Revenue for Drives",tech: "Python/Pandas/Numpy/Matplotlib/Seaboen/Scipy", date: "2024"},
+                  { title: "Taxi Fare Analysis and Fare Behavior",tech: "Python/Pandas/Numpy/SK-scikit-learn/Scipy/XGBoost", date: "2026", url:"https://github.com/ikanhaiya25/Taxi-Fare-Analysis-and-Fare-Behavior.git"},
                   { title: "User Funnel & Conversion Analytics", date: "2025", tech: "SQL/Python/Power BI" },
                   { title: "WorkFlow Analytics Dashboard", date: "2026", tech: "Tableau" }
                 ].map((project, i) => (
                   <a
                     key={i}
-                    //href={project.url}
+                    href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block group"
