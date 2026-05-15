@@ -141,6 +141,7 @@ export default function Home() {
             <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
               <div className="text-right space-y-8 sm:space-y-10">
                 {[
+                  { title: "Revenue Model analysis and rsme",tech: "Python/Pandas/Numpy/Scikit-learn/LightGBM/XGBoost/Optuna/SHAP", date: "2026", url:"https://github.com/ikanhaiya25/Revenue_model_rsme.git"},
                   { title: "Taxi Fare Analysis and Fare Behavior",tech: "Python/Pandas/Numpy/Scikit-learn/Scipy/XGBoost", date: "2026", url:"https://github.com/ikanhaiya25/Taxi-Fare-Analysis-and-Fare-Behavior.git"},
                   { title: "User Funnel & Conversion Analytics", date: "2025", tech: "Pyhton/SQL/Power BI" },
                   { title: "WorkFlow Analytics Dashboard", date: "2026", tech: "Tableau" }
