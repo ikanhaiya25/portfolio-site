@@ -5,15 +5,25 @@ import { Mail, Github, Linkedin } from 'lucide-react';
 import ThemeToggle from "@/components/ThemeToggle";
 import UnicornBackground from "@/components/UnicornBackground";
 
-type Section = 'home' | 'projects' | 'experience' | 'info' | 'contact';
+type Section = 'home' | 'projects' | 'experience' | 'skills' | 'info' | 'contact';
 
 const sections: { id: Section; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
   { id: 'info', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];;
+
+const skillGroups: { category: string; items: string }[] = [
+  { category: 'Languages', items: 'Python, SQL, Java' },
+  { category: 'Data & ML', items: 'Pandas, NumPy, Scikit-learn, XGBoost, LightGBM, RandomForest' },
+  { category: 'AI & LLM', items: 'LangChain, LangGraph, Ollama' },
+  { category: 'Data Engineering & Cloud', items: 'Azure, PySpark, Databricks, AWS' },
+  { category: 'Visualization & Tools', items: 'Power BI, Tableau, Matplotlib, Seaborn' },
+  { category: 'Dev Tools', items: 'Git, Github, Jupyter Notebook, Google Colab, VScode' }
+];
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<Section>('home');
@@ -125,11 +135,11 @@ export default function Home() {
             <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
               <div className="max-w-[140px] sm:max-w-[320px] text-right">
                 <p className="text-[16px] sm:text-[18px] leading-[1.7] tracking-tight opacity-70 font-light" style={{ color: 'var(--foreground)' }}>
-                I turn raw data into clarity.<br />
-                Finding patterns that others often overlook.<br />
-                Insights that brings focus to what matters.<br />
-                 Clear thinking, backed by data.<br />
-               </p>
+                  I turn raw data into clarity.<br />
+                  Finding patterns that others often overlook.<br />
+                  Insights that brings focus to what matters.<br />
+                  Clear thinking, backed by data.<br />
+                </p>
               </div>
             </div>
           </div>
@@ -141,10 +151,9 @@ export default function Home() {
             <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
               <div className="text-right space-y-8 sm:space-y-10">
                 {[
-                  { title: "Revenue Model analysis and rsme",tech: "Python/Pandas/Numpy/Scikit-learn/LightGBM/XGBoost/Optuna/SHAP", date: "2026", url:"https://github.com/ikanhaiya25/Revenue_model_rsme.git"},
-                  { title: "Taxi Fare Analysis and Fare Behavior",tech: "Python/Pandas/Numpy/Scikit-learn/Scipy/XGBoost", date: "2026", url:"https://github.com/ikanhaiya25/Taxi-Fare-Analysis-and-Fare-Behavior.git"},
+                  { title: "Revenue Model analysis and rsme", tech: "Python/Pandas/Numpy/Scikit-learn/LightGBM/XGBoost/Optuna/SHAP", date: "2026", url: "https://github.com/ikanhaiya25/Revenue_model_rsme.git" },
+                  { title: "Taxi Fare Analysis and Fare Behavior", tech: "Python/Pandas/Numpy/Scikit-learn/Scipy/XGBoost", date: "2026", url: "https://github.com/ikanhaiya25/Taxi-Fare-Analysis-and-Fare-Behavior.git" },
                   { title: "User Funnel & Conversion Analytics", date: "2025", tech: "Pyhton/SQL/Power BI" },
-                  { title: "WorkFlow Analytics Dashboard", date: "2026", tech: "Tableau" }
                 ].map((project, i) => (
                   <a
                     key={i}
@@ -171,7 +180,7 @@ export default function Home() {
           >
             <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
               <div className="text-right space-y-8 sm:space-y-10">
-                
+
                 <div>
                   <h3
                     className="text-[1.5rem] sm:text-[2.5rem] lg:text-[2rem] leading-[1.5] font-light tracking-tight mb-1"
@@ -183,7 +192,7 @@ export default function Home() {
                     className="text-[11px] sm:text-xs tracking-tight opacity-50"
                     style={{ color: 'var(--foreground)' }}
                   >
-                    Ai Variant | 2025-Present
+                    Ai Variant | Nov/2025 - Apr/2026
                   </p>
                 </div>
 
@@ -192,16 +201,42 @@ export default function Home() {
                     className="text-[1.5rem] sm:text-[2.5rem] lg:text-[2rem] leading-[1.5] font-light tracking-tight mb-1"
                     style={{ color: 'var(--foreground)' }}
                   >
-                    Freelancing in Data Science 
+                    Freelancing in Data Science
                   </h3>
                   <p
                     className="text-[11px] sm:text-xs tracking-tight opacity-50"
                     style={{ color: 'var(--foreground)' }}
                   >
-                     2024-Present
+                    2025-Present
                   </p>
                 </div>
 
+              </div>
+            </div>
+          </div>
+
+          {/* SKILLS */}
+          <div
+            className={`section-content ${activeSection === 'skills' && !isTransitioning ? 'section-active' : 'section-hidden'}`}
+          >
+            <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
+              <div className="text-right space-y-6 sm:space-y-8 max-w-[220px] sm:max-w-[420px]">
+                {skillGroups.map((group, i) => (
+                  <div key={i}>
+                    <h3
+                      className="text-[1.1rem] sm:text-[1.5rem] leading-[1.7] font-light tracking-tight mb-1"
+                      style={{ color: 'var(--foreground)' }}
+                    >
+                      {group.category}
+                    </h3>
+                    <p
+                      className="text-[11px] sm:text-xs tracking-tight opacity-50"
+                      style={{ color: 'var(--foreground)' }}
+                    >
+                      {group.items}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -211,13 +246,14 @@ export default function Home() {
             className={`section-content ${activeSection === 'info' && !isTransitioning ? 'section-active' : 'section-hidden'}`}
           >
             <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
-              <div className="text-right max-w-[140px] sm:max-w-[330px]">
-                <p className="text-[15px] sm:text-[16px] leading-[1.7] tracking-tight opacity-80 mb-8 font-light" style={{ color:'var(--foreground)' }}>
+              <div className="text-right max-w-[140px] sm:max-w-[400px]">
+                <p className="text-[15px] sm:text-[16px] leading-[1.7] tracking-tight opacity-80 mb-8 font-light" style={{ color: 'var(--foreground)' }}>
                   Strong data work speaks through clarity, not noise.<br />
                   It just makes decisions clearer and easier.
                 </p>
-                <p className="text-[13px] sm:text-[14px] leading-[1.7] tracking-tight opacity-60 font-light" style={{ color: 'var (--foreground)' }}>
-                  I like working with data and figuring out what’s actually going on behind the numbers. I focus on building  simple, reliable solutions to turn raw data into something useful. For me, it’s about making sense of data and   using it to solve real problems.
+                <p className="text-[13px] sm:text-[14px] leading-[1.7] tracking-tight opacity-60 font-light" style={{ color: 'var(--foreground)' }}>
+                  I work across the parts of the data stack that usually get split into four different job titles. Cleaning and modeling data as an analyst, building pipelines as an engineer, training models that hold up outside a notebook, and now applying LLMs to actually reason over data instead of just displaying it.
+                  That range isn't accidental, I picked up each skill because the last problem needed it. I'm currently looking for a full-time role where that breadth is useful: data analyst, data engineer, data scientist, ML engineer, or AI/ML engineer. If your team needs someone who won't need much ramp-up on any layer of that stack, let's talk.
                 </p>
               </div>
             </div>
@@ -233,9 +269,9 @@ export default function Home() {
                   Let&apos;s Connect
                 </h2>
                 <p className="tracking-tight opacity-70 mb-6" style={{ color: 'var(--foreground)', fontSize: '14px', lineHeight: '1.6' }}>
-                 Available for freelance & collaborations.<br />
+                  Available for freelance & collaborations.<br />
                   Let&apos;s create something exceptional.
-                 </p>
+                </p>
 
                 <div className="space-y-3">
                   <a
