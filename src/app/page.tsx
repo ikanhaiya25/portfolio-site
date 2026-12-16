@@ -5,6 +5,7 @@ import { Mail, Github, Linkedin } from 'lucide-react';
 import ThemeToggle from "@/components/ThemeToggle";
 import UnicornBackground from "@/components/UnicornBackground";
 import { url } from 'inspector';
+import { title } from 'process';
 
 type Section = 'home' | 'projects' | 'experience' | 'skills' | 'info' | 'contact';
 
@@ -152,7 +153,8 @@ export default function Home() {
             <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
               <div className="text-right space-y-8 sm:space-y-10">
                 {[
-                  { title: "Caresync", tech: "Python/Postgresql/Azure Data Factory/Microsoft Azure/Apache Spark/Azure DataBricks", date: "2026-Present", url: "https://github.com/ikanhaiya25/Caresync.git"},
+                  { title: "Caresync", tech: "Python/Postgresql/Azure Data Factory/Microsoft Azure/Apache Spark/Azure DataBricks", date: "2026-Present", url: "https://github.com/ikanhaiya25/Caresync.git"
+                  },
                   { title: "Revenue Model analysis and rsme", tech: "Python/Pandas/Numpy/Scikit-learn/LightGBM/XGBoost/Optuna/SHAP", date: "2026", url: "https://github.com/ikanhaiya25/Revenue_model_rsme.git" },
                   { title: "Taxi Fare Analysis and Fare Behavior", tech: "Python/Pandas/Numpy/Scikit-learn/Scipy/XGBoost", date: "2026", url: "https://github.com/ikanhaiya25/Taxi-Fare-Analysis-and-Fare-Behavior.git" },
                   { title: "User Funnel & Conversion Analytics", date: "2025", tech: "Pyhton/SQL/Power BI" },
