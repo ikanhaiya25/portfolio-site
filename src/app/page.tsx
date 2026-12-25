@@ -101,7 +101,7 @@ export default function Home() {
             Kanhaiya Chaudhari
           </h1>
           <h2 className="text-sm sm:text-[16px] tracking-tight opacity-70 sm:opacity-80 font-light" style={{ color: 'var(--foreground)' }}>
-            Data-Driven Problem Solver
+            Software Engineer focused on Data & AI/ML
           </h2>
         </div>
 
@@ -137,10 +137,10 @@ export default function Home() {
             <div className="absolute top-0 bottom-0 left-0 right-10 sm:right-10 lg:right-10 flex items-center justify-end">
               <div className="max-w-[140px] sm:max-w-[320px] text-right">
                 <p className="text-[16px] sm:text-[18px] leading-[1.7] tracking-tight opacity-70 font-light" style={{ color: 'var(--foreground)' }}>
-                  I turn raw data into clarity.<br />
-                  Finding patterns that others often overlook.<br />
-                  Insights that brings focus to what matters.<br />
-                  Clear thinking, backed by data.<br />
+                  Let Ai act and Data Speak.<br />
+                  I build the systems that connect them.<br />
+                  Finding pattern others often overlook.<br />
+                  Turning raw data into decisions that matter.<br />
                 </p>
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function Home() {
                   },
                   { title: "Revenue Model analysis and rsme", tech: "Python/Pandas/Numpy/Scikit-learn/LightGBM/XGBoost/Optuna/SHAP", date: "2026", url: "https://github.com/ikanhaiya25/Revenue_model_rsme.git" },
                   { title: "Taxi Fare Analysis and Fare Behavior", tech: "Python/Pandas/Numpy/Scikit-learn/Scipy/XGBoost", date: "2026", url: "https://github.com/ikanhaiya25/Taxi-Fare-Analysis-and-Fare-Behavior.git" },
-                  { title: "User Funnel & Conversion Analytics", date: "2025", tech: "Pyhton/SQL/Power BI" },
+                  { title: "User Funnel & Conversion Analytics", date: "2025", tech: "Python/SQL/Power BI" },
                 ].map((project, i) => (
                   <a
                     key={i}
