@@ -19,12 +19,13 @@ const sections: { id: Section; label: string }[] = [
 ];;
 
 const skillGroups: { category: string; items: string }[] = [
-  { category: 'Languages', items: 'Python, SQL, Java' },
-  { category: 'Data & ML', items: 'Pandas, NumPy, Scikit-learn, XGBoost, LightGBM, RandomForest' },
-  { category: 'AI & LLM', items: 'LangChain, LangGraph, Ollama' },
-  { category: 'Data Engineering & Cloud', items: 'Azure, PySpark, Databricks, AWS' },
-  { category: 'Visualization & Tools', items: 'Power BI, Tableau, Matplotlib, Seaborn' },
-  { category: 'Dev Tools', items: 'Git, Github, Jupyter Notebook, Google Colab, VScode' }
+  { category: 'Programming', items: 'Python, SQL, Java' },
+  { category: 'Machine Learning', items: 'Natural Language Processing, Scikit-learn, XGBoost, LightGBM, Optuna, SHAP, Feature Engineering, Transformer, Model Evaluation, PyTorch' },
+  { category: 'Generative AI', items: 'LLM Prompting, RAG, Agentic Reasoning, Multi-step Task Automation, Few-shot Adaptation' },
+  { category: 'Statistics & Analysis', items: 'EDA, Hypothesis Testing (t-test, ANOVA, Z-score), A/B Testing, Pandas, NumPy, SciPy' },
+  { category: 'Data Engineering', items: 'MySQL, PySpark, Databricks, Delta Lake, Azure Data Factory, Unity Catalog, Azure SQL, ETL, Query Optimization, Data Modeling' },
+  { category: 'Visualization', items: 'Power BI, Tableau, Matplotlib, Seaborn' },
+  { category: 'Cloud & Tools', items: 'Azure, AWS, Docker, Git, GitHub, GitHub Actions/ CI/CD, Postman, Jupyter Notebook, VS Code, Pycharm' }
 ];
 
 export default function Home() {
@@ -105,8 +106,17 @@ export default function Home() {
           </h2>
         </div>
 
-        {/* Theme Toggle - top right */}
-        <div className="absolute top-6 right-6 z-50">
+        {/* Resume + Theme Toggle */}
+        <div className="absolute bottom-6 sm:bottom-auto sm:top-6 right-6 z-50 flex items-center gap-5">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 text-base tracking-tight hover:opacity-70"
+            style={{ color: 'var(--foreground)' }}
+          >
+            Resume
+          </a>
           <ThemeToggle />
         </div>
 
