@@ -205,7 +205,7 @@ export default function Home() {
                     className="text-[1.5rem] sm:text-[2.5rem] lg:text-[2rem] leading-[1.5] font-light tracking-tight mb-1"
                     style={{ color: 'var(--foreground)' }}
                   >
-                    Freelancing in Data Science
+                    Freelancer
                   </h3>
                   <p
                     className="text-[11px] sm:text-xs tracking-tight opacity-50"
